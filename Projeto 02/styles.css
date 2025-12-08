@@ -1,0 +1,66 @@
+/* styles.css */
+
+/* ================================================= */
+/* 1. ESTILOS GERAIS                                */
+/* ================================================= */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.game-container {
+  text-align: center;
+}
+
+/* ================================================= */
+/* 2. TABULEIRO                                     */
+/* ================================================= */
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 100px);
+  gap: 10px; /* grid-gap é deprecated, use gap */
+  margin-top: 20px;
+  justify-content: center; /* centraliza o grid horizontalmente */
+}
+
+/* ================================================= */
+/* 3. CARTAS                                        */
+/* ================================================= */
+.card {
+  width: 100px;
+  height: 100px;
+  background-color: #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  cursor: pointer;
+  border-radius: 10px;
+  user-select: none;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+/* Estado da carta virada */
+.card.flipped {
+  background-color: #fff;
+  cursor: default;
+  transform: rotateY(180deg);
+}
+
+/* Estado da carta combinada */
+.card.matched {
+  background-color: #8bc34a;
+  cursor: default;
+  transform: scale(1.05);
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+/* Pequeno efeito hover */
+.card:not(.flipped):hover {
+  transform: scale(1.05);
+}
